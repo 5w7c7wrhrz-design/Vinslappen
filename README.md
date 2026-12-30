@@ -44,6 +44,20 @@ API-nycklar, bara GitHub Actions.
 Vivino tillåter inte automatiska anrop, så Vivinobetyg hämtas inte. Varje vin har i stället
 en länk som söker upp vinet på Vivino.
 
+## Så använder du sidan
+
+- **Tidslinjen** överst har ett kort per släpp med säljstart, antal viner, forumprovade,
+  Munskänkarnas betyg och köpförslag. Nästa släpp har en mörk nedräkning. Tryck på ett kort för
+  att visa bara det släppet (adressen blir t.ex. `#d-2027-01-15`).
+- **Sök** på vin, producent, druva, land, område eller artikelnummer i filterraden.
+- **Lista, Tabell eller Karta:** tabellen har en rad per vin och sorteras med kolumnrubrikerna
+  (i mobilen med knapparna ovanför). Kartan visar pris mot forumbetyg; den streckade linjen är vad
+  man brukar få för pengarna, det gröna fältet prisvärda viner och ringarna köpförslag. Alla filter
+  gäller i alla tre vyerna, och sidan kommer ihåg vilken vy du använde senast.
+- **Tryck på ett vin** (i listan, tabellen, kartan eller köpförslagen) för att öppna dess
+  detaljvy: stor flaskbild, fakta, Systembolagets smakklockor, "passar till", alla recensioner och
+  knappen för varukorgen. Vinet får en egen adress (`#v-artikelnummer`) som går att skicka vidare.
+
 ## Varukorg per släpp
 
 Tryck på **+** vid ett vin för att lägga det i varukorgen för sitt släpp och välj antal flaskor.

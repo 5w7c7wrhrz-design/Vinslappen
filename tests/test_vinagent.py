@@ -319,3 +319,46 @@ def test_gardagens_anteckningar_fyller_luckor():
     # hela forumet nere: allt från förra körningen används
     tomt = {}
     assert vmain.fyll_pa_fran_forra(tomt, {"lista_ok": False, "misslyckade": set()}, forra) == 2
+
+
+# ---------------- Tidslinje, sök, tabell, karta och detaljvy ----------------
+from vinagent.sida import sokord, typklass, vindata
+
+
+def test_smakklockor_och_fat_fran_systembolaget():
+    v = normalisera(SB_PRODUKT | {"tasteClockBody": 7, "tasteClockFruitacid": 10, "tasteClockSweetness": 0,
+                                  "hasCasqueTaste": "Fatlagrad"})
+    assert v["smakklockor"] == {"fyllighet": 7, "fruktsyra": 10, "sotma": 0}
+    assert v["fatlagring"] == "Fatlagrad"
+
+
+def test_typ_okand_for_vin_som_bara_finns_i_forumet():
+    assert typklass({"typ": ""}) == "okand"
+    assert typklass({"typ": "Rött vin"}) == "rott"
+    assert typklass({"typ": "Cider"}) == "ovrigt"
+
+
+def test_sokord_och_vindata():
+    v = normalisera(SB_PRODUKT | {"tasteClockBody": 6})
+    v.update(munskankarna={"betyg": 16, "url": "https://mk/x"}, trad={"url": "https://fw/t"})
+    s = sokord(v)
+    for ord_ in ("savennières", "chenin blanc", "loire", "frankrike", "90180", "2023"):
+        assert ord_ in s
+    d = vindata(v)
+    assert d["klockor"] == {"fyllighet": 6} and d["land"] == "Frankrike" and d["druvor"] == ["Chenin Blanc"]
+    assert d["trad"] == "https://fw/t" and d["mkurl"] == "https://mk/x"
+
+
+def test_sidan_har_tidslinje_sok_vyval_och_detaljvy():
+    from datetime import datetime
+    viner, _ = _viner()
+    viner = [betyg.bedom(v, {"minbetyg_kopforslag": 90}, date(2026, 11, 10)) for v in viner]
+    html = bygg_sida(viner, date(2026, 11, 10), datetime(2026, 11, 10, 8, 0), {})
+    assert 'class="tlkort alla"' in html and 'data-datum="2026-11-13"' in html and "om 3 dagar" in html
+    assert 'id="f-sok"' in html and 'id="vy-tabell"' in html and 'id="vy-karta"' in html
+    assert 'id="vinpanel"' in html and 'class="vdata"' in html
+    assert 'data-sok="savennières' in html.lower()
+    # detaljdata är giltig JSON i sidan
+    import json, re
+    block = re.findall(r'<script type="application/json" class="vdata">(.*?)</script>', html)
+    assert block and all(isinstance(json.loads(b), dict) for b in block)
