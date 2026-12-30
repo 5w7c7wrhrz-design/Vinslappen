@@ -16,7 +16,7 @@
   --bg: #f6f5f7; --yta: #ffffff; --linje: #e3dfe6; --fg: #1d1a21; --dov: #6b6573;
   --vin: #8a1c3c; --vin-svag: #f6e6ec; --grön: #2f6b4a; --grön-svag: #e3f1e8;
   --gul: #8a5a00; --gul-svag: #fbf0d9; --mk: #1f4e79; --mk-svag: #e4edf6;
-  --rott: #8a1c3c; --vitt: #c9a227; --rose: #e48ba3; --bubbel: #b8b08a; --sott: #a55a1d; --ovrigt: #8c8494; --flaska: #eeebf0;
+  --rott: #8a1c3c; --vitt: #c9a227; --rose: #e48ba3; --bubbel: #b8b08a; --sott: #a55a1d; --ovrigt: #8c8494; --okand: #c9c4cd; --flaska: #eeebf0; --skugga: rgba(40, 20, 50, 0.18);
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --siffror: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -26,12 +26,12 @@
   --bg: #141117; --yta: #1d1921; --linje: #322c38; --fg: #ece8f0; --dov: #a39cab;
   --vin: #f07b9c; --vin-svag: #3a1a26; --grön: #7fd3a3; --grön-svag: #16301f;
   --gul: #e9b860; --gul-svag: #33270f; --mk: #9cc3ea; --mk-svag: #1a2836; --rott: #d9466e; --vitt: #e2c45a; --rose: #f2a7bb;
-  --bubbel: #d6cfa4; --sott: #d88a4a; --ovrigt: #a39cab; --flaska: #2a2530; color-scheme: dark; } }
+  --bubbel: #d6cfa4; --sott: #d88a4a; --ovrigt: #a39cab; --okand: #5a5361; --flaska: #2a2530; --skugga: rgba(0, 0, 0, 0.5); color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #141117; --yta: #1d1921; --linje: #322c38; --fg: #ece8f0; --dov: #a39cab;
   --vin: #f07b9c; --vin-svag: #3a1a26; --grön: #7fd3a3; --grön-svag: #16301f;
   --gul: #e9b860; --gul-svag: #33270f; --mk: #9cc3ea; --mk-svag: #1a2836; --rott: #d9466e; --vitt: #e2c45a; --rose: #f2a7bb;
-  --bubbel: #d6cfa4; --sott: #d88a4a; --ovrigt: #a39cab; --flaska: #2a2530; color-scheme: dark; }
+  --bubbel: #d6cfa4; --sott: #d88a4a; --ovrigt: #a39cab; --okand: #5a5361; --flaska: #2a2530; --skugga: rgba(0, 0, 0, 0.5); color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--text); }
 .wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 64px;
@@ -192,6 +192,100 @@ body.har-korg .wrap { padding-bottom: 110px; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 110'%3E%3Cpath d='M12 2h6v26c0 6 8 8 8 16v62a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V44c0-8 8-10 8-16z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .kop .flaska { width: 22px; height: 64px; padding: 2px; border-radius: 5px; align-self: center; }
 .stor-flaska { float: right; margin: 8px 0 8px 14px; width: 84px; height: 300px; padding: 8px; border-radius: 12px; }
+
+/* ===== tidslinje över släppen ===== */
+.tl-rad { display: flex; align-items: center; gap: 8px; margin: 4px 0 18px; }
+.tidslinje { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; flex: 1; scrollbar-width: thin; }
+.tlkort { scroll-snap-align: start; flex: 0 0 250px; background: var(--yta); border: 1px solid var(--linje); border-radius: 16px; padding: 14px 16px; text-align: left; cursor: pointer; display: grid; gap: 4px; position: relative; color: var(--fg); font: inherit; }
+.tlkort:hover { border-color: var(--vin); }
+.tlkort[aria-pressed="true"] { border-color: var(--vin); box-shadow: 0 0 0 2px var(--vin) inset; }
+.tlkort .dag { font-size: 0.82rem; font-weight: 600; color: var(--dov); }
+.tlkort .datum { font: 700 1.65rem/1 var(--display); }
+.tlkort.alla .datum { font-size: 1.4rem; }
+.tlkort .sort { font-size: 0.82rem; display: flex; gap: 6px; align-items: center; }
+.tlkort .sort i { width: 9px; height: 9px; border-radius: 50%; background: var(--vin); flex: none; }
+.tlkort .sort.webb i { background: var(--mk); }
+.tlkort .rad { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--dov); margin-top: 4px; }
+.tlkort .rad b { color: var(--fg); font: 700 0.9rem var(--siffror); }
+.tlkort .kvar { position: absolute; top: 12px; right: 12px; font-size: 0.75rem; font-weight: 600; background: var(--vin-svag); color: var(--vin); border-radius: 999px; padding: 3px 9px; }
+.tlkort .kvar.nasta { background: var(--vin); color: var(--yta); }
+.tlkort.passerat .datum { color: var(--dov); }
+.pil { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linje); background: var(--yta); color: var(--fg); cursor: pointer; font-size: 1.2rem; }
+
+/* ===== sök och vyval ===== */
+.sok { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; background: var(--yta); border: 1px solid var(--linje); border-radius: 999px; padding: 0 14px; min-height: 40px; }
+.sok:focus-within { border-color: var(--vin); }
+.sok input { border: 0; background: none; outline: none; flex: 1; font: inherit; font-size: 16px; color: var(--fg); min-height: 38px; min-width: 0; }
+.vyval { display: inline-flex; border: 1px solid var(--linje); border-radius: 999px; overflow: hidden; background: var(--yta); }
+.vyval button { border: 0; background: none; color: var(--fg); padding: 0 14px; min-height: 38px; cursor: pointer; font: 500 0.9rem var(--text); }
+.vyval button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+body.vy-tabell section.slapp, body.vy-karta section.slapp { display: none !important; }
+#vyyta { margin-bottom: 36px; }
+.vy-tom { color: var(--dov); padding: 18px 0; }
+
+/* ===== tabell ===== */
+.tabell-wrap { overflow-x: auto; background: var(--yta); border: 1px solid var(--linje); border-radius: 14px; }
+.vtabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vtabell th, .vtabell td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linje); vertical-align: middle; }
+.vtabell th { font-size: 0.8rem; color: var(--dov); white-space: nowrap; }
+.vtabell th button { border: 0; background: none; cursor: pointer; font: 600 0.8rem var(--text); color: inherit; padding: 8px 0; min-height: 40px; }
+.vtabell th[aria-sort] button { color: var(--fg); }
+.vtabell .num { text-align: right; font-family: var(--siffror); font-variant-numeric: tabular-nums; }
+.vtabell tbody tr { cursor: pointer; }
+.vtabell tbody tr:hover { background: var(--bg); }
+.vtabell .tnamn { font-weight: 600; }
+.vtabell .tunder { color: var(--dov); font-size: 0.8rem; }
+.vtabell .kopmark { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--vin); margin-right: 6px; vertical-align: middle; }
+.sortrad { display: none; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font-size: 0.85rem; color: var(--dov); }
+
+/* ===== prisvärdhetskarta ===== */
+.karta { background: var(--yta); border: 1px solid var(--linje); border-radius: 16px; padding: 16px; }
+.karta h2 { font-size: 1.25rem; }
+.karta p { margin: 4px 0 0; color: var(--dov); font-size: 0.88rem; max-width: 70ch; }
+.karta svg { width: 100%; height: clamp(320px, 52vw, 500px); display: block; margin-top: 10px; }
+.karta .ax { stroke: var(--linje); }
+.karta .axt { fill: var(--dov); font: 12px var(--text); }
+.karta .linje { stroke: var(--dov); stroke-dasharray: 5 5; fill: none; }
+.karta .zon { fill: var(--grön-svag); }
+.karta .pkt { cursor: pointer; }
+.karta .pkt circle { stroke: var(--yta); stroke-width: 1.5; }
+.karta .pkt circle.ring { fill: none; stroke: var(--vin); stroke-width: 2.5; }
+.forklaring { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--dov); margin-top: 8px; }
+.forklaring span { display: inline-flex; gap: 6px; align-items: center; }
+.forklaring .ringf { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--vin); }
+
+/* ===== vinets detaljvy ===== */
+.vin { cursor: pointer; }
+.vin-bakgrund { position: fixed; inset: 0; background: rgba(20, 10, 25, 0.45); z-index: 40; }
+.vinpanel { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--yta); color: var(--fg); box-shadow: -10px 0 30px var(--skugga); overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) 20px; }
+.vp-topp { display: flex; justify-content: flex-end; }
+.vp-hjalte { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--linje); }
+.vp-hjalte .vp-flaska { height: 340px; width: 110px; padding: 0; }
+.vp-hjalte .vp-flaska img { filter: drop-shadow(0 12px 14px var(--skugga)); }
+.vp-hjalte h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.1; }
+.vp-prod { color: var(--dov); margin-top: 4px; }
+.vp-poang { display: flex; gap: 14px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.vp-poang .betyg { display: flex; gap: 10px; align-items: center; }
+.vp-pris { font: 700 1.35rem var(--siffror); }
+.vp-korg { margin-top: 14px; border-radius: 12px; min-height: 46px; padding: 0 18px; font: 700 0.95rem var(--text); cursor: pointer; border: 1px solid var(--vin); background: var(--vin); color: var(--yta); }
+.vp-korg.i { background: var(--yta); color: var(--vin); }
+.vp-sek { padding-block: 16px; border-bottom: 1px solid var(--linje); }
+.vp-sek h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.vp-fakta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.vp-fakta div { display: grid; }
+.vp-fakta dt { font-size: 0.8rem; color: var(--dov); }
+.vp-fakta dd { margin: 0; font-weight: 500; }
+.klocka { display: grid; grid-template-columns: 7em minmax(0, 1fr) 2em; gap: 10px; align-items: center; margin: 6px 0; font-size: 0.9rem; }
+.klocka .stapel { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.klocka .stapel i { height: 12px; border-radius: 3px; background: var(--linje); }
+.klocka .stapel i.pa { background: var(--typ, var(--vin)); }
+.klocka b { font-family: var(--siffror); text-align: right; }
+.vp-passar { display: flex; flex-wrap: wrap; gap: 6px; }
+.vp-passar span { border: 1px solid var(--linje); border-radius: 999px; padding: 5px 12px; font-size: 0.88rem; }
+.vp-not { font-size: 0.82rem; color: var(--dov); margin: 8px 0 0; }
+.vinpanel .detalj .stor-flaska { display: none; }
+.vinpanel .lankar { margin-top: 14px; }
 @media (max-width: 520px) { .stor-flaska { width: 64px; height: 230px; } }
 .chip.instl { border-style: dashed; }
 .chip.instl[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); border-style: solid; }
@@ -212,6 +306,22 @@ body.har-korg .wrap { padding-bottom: 110px; }
 .status { color: var(--grön); font-size: 0.88rem; font-weight: 500; }
 #instl-json { width: 100%; font: 0.8rem var(--siffror); background: var(--bg); color: var(--fg); border: 1px solid var(--linje); border-radius: 8px; padding: 8px; }
 @media (max-width: 520px) {
+  .pil { display: none; }
+  .tlkort { flex-basis: 76%; }
+  .sok { flex: 0 0 230px; }
+  .sortrad { display: flex; }
+  .vtabell thead { display: none; }
+  .vtabell tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--linje); }
+  .vtabell td { display: flow-root; border: 0; padding: 3px 12px 3px calc(7.5em + 12px); text-align: left; }
+  .vtabell td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; color: var(--dov); font-family: var(--text); }
+  .vtabell td:first-child { padding-left: 12px; }
+  .vtabell td:first-child::before { display: none; }
+  .vtabell td:empty { display: none; }
+  .vtabell .num { text-align: left; }
+  .vinpanel { top: auto; max-height: 92%; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px var(--skugga); }
+  .vp-hjalte { grid-template-columns: 80px minmax(0, 1fr); }
+  .vp-hjalte .vp-flaska { height: 250px; width: 80px; }
+  .vp-hjalte h2 { font-size: 1.35rem; }
   .vin { grid-template-columns: 28px 46px 1fr 36px; gap: 10px; }
   .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
@@ -259,8 +369,38 @@ body.har-korg .wrap { padding-bottom: 110px; }
   </div>
 </header>
 
+<div class="tl-rad">
+  <button class="pil" id="tl-bak" type="button" aria-label="Föregående släpp">‹</button>
+  <div class="tidslinje" id="tidslinje" role="group" aria-label="Välj släpp">
+    <button type="button" class="tlkort alla" data-datum="" aria-pressed="true">
+      <span class="dag">Alla släpp</span><span class="datum">{{ slapp|length }} släpp</span>
+      <span class="rad"><span>Viner</span><b>{{ antal }}</b></span>
+      <span class="rad"><span>Köpförslag</span><b class="tl-kop">{{ kop|length }}</b></span>
+    </button>
+    {% for s in slapp %}
+    <button type="button" class="tlkort{% if s.passerat %} passerat{% endif %}" data-datum="{{ s.datum }}" aria-pressed="false">
+      <span class="kvar" data-datum="{{ s.datum }}">{% if s.passerat %}släppt{% elif s.dagar_kvar == 0 %}i dag{% else %}om {{ s.dagar_kvar }} {{ "dag" if s.dagar_kvar == 1 else "dagar" }}{% endif %}</span>
+      <span class="dag">{{ s.rubrik.split(" ")[0] }}</span>
+      <span class="datum">{{ s.rubrik.split(" ")[1] }} {{ s.rubrik.split(" ")[2][:3] }}</span>
+      <span class="sort{% if "Webb" in s.typer|join(" ") %} webb{% endif %}"><i></i>{{ s.typer|join(" & ") }} · kl {{ s.tid }}</span>
+      <span class="rad"><span>Viner</span><b>{{ s.viner|length }}</b></span>
+      <span class="rad"><span>Provade på forumet</span><b>{{ s.provade }}</b></span>
+      {% if s.mk %}<span class="rad"><span>Munskänkarna</span><b>{{ s.mk }}</b></span>{% endif %}
+      <span class="rad"><span>Köpförslag</span><b class="tl-kop" data-datum="{{ s.datum }}">{{ s.kop }}</b></span>
+    </button>
+    {% endfor %}
+  </div>
+  <button class="pil" id="tl-fram" type="button" aria-label="Nästa släpp">›</button>
+</div>
+
 <div class="filter" role="group" aria-label="Filtrera viner">
-  <label for="f-datum">Släpp <select id="f-datum">
+  <label class="sok" for="f-sok"><span aria-hidden="true">⌕</span><input id="f-sok" type="search" placeholder="Sök vin, producent, druva, område" autocomplete="off" aria-label="Sök bland vinerna"></label>
+  <div class="vyval" role="group" aria-label="Visa som">
+    <button type="button" id="vy-lista" data-vy="lista" aria-pressed="true">Lista</button>
+    <button type="button" id="vy-tabell" data-vy="tabell" aria-pressed="false">Tabell</button>
+    <button type="button" id="vy-karta" data-vy="karta" aria-pressed="false">Karta</button>
+  </div>
+  <label for="f-datum" class="dold">Släpp <select id="f-datum">
     <option value="">Alla släpp</option>
     {% for s in slapp %}<option value="{{ s.datum }}">{{ s.rubrik|capitalize }}{% if s.passerat %} (släppt){% endif %} · {{ s.viner|length }}</option>{% endfor %}
   </select></label>
@@ -276,7 +416,7 @@ body.har-korg .wrap { padding-bottom: 110px; }
   <button class="chip" type="button" id="f-provat" aria-pressed="false">Bara provade</button>
   <button class="chip" type="button" id="f-mk" aria-pressed="false">Provade av Munskänkarna</button>
   {% for t in typer %}
-  <button class="chip typ" type="button" id="f-typ-{{ t }}" data-typ="{{ t }}" aria-pressed="false"><span class="prick" style="background: var(--{{ t }})"></span>{{ {"rott":"Rött","vitt":"Vitt","rose":"Rosé","bubbel":"Mousserande","sott":"Sött & starkt","ovrigt":"Övrigt"}[t] }}</button>
+  <button class="chip typ" type="button" id="f-typ-{{ t }}" data-typ="{{ t }}" aria-pressed="false"><span class="prick" style="background: var(--{{ t }})"></span>{{ {"rott":"Rött","vitt":"Vitt","rose":"Rosé","bubbel":"Mousserande","sott":"Sött & starkt","ovrigt":"Övrigt","okand":"Typ okänd än"}[t] }}</button>
   {% endfor %}
   <label for="f-max">Maxpris <input type="number" id="f-max" inputmode="numeric" min="0" step="50" placeholder="kr"></label>
   <button class="chip" type="button" id="f-korg" aria-pressed="false">Bara min varukorg</button>
@@ -341,7 +481,8 @@ body.har-korg .wrap { padding-bottom: 110px; }
     <span class="meta">{{ s.typer|join(" & ") }} · {{ s.viner|length }} viner · {{ s.provade }} på forumet{% if s.mk %} · {{ s.mk }} av Munskänkarna{% endif %}{% if s.passerat %} · redan släppt{% elif s.dagar_kvar == 0 %} · i dag{% else %} · om {{ s.dagar_kvar }} {{ "dag" if s.dagar_kvar == 1 else "dagar" }}{% endif %}</span>
   </div>
   {% for v in s.viner %}
-  <article class="vin" id="v-{{ v.nr }}" data-typ="{{ typklass(v) }}" data-pris="{{ v.pris or 0 }}" data-kop="{{ 1 if v.kopforslag else 0 }}" data-provat="{{ 1 if v.betyg_kalla == 'finewines' else 0 }}" data-betyg="{{ v.betyg }}" data-prisvarde="{{ v.prisvarde }}" data-rank="{{ v.rank }}" data-datum="{{ v.lansering }}" data-datumtext="{{ svenskt_datum(v.lansering) }}" data-namn="{{ v.namn }}" data-land="{{ v.land }}" data-prisvisning="{{ v.pris|kr }}" data-poang="{{ v.betyg|poang }}" data-druvor="{{ v.druvor|join('|')|lower }}" data-plats="{{ (v.land ~ ' ' ~ v.region)|lower }}" data-prod="{{ (v.producent ~ ' ' ~ v.namn)|lower }}" data-fasta="{{ v.etiketter|reject('equalto', 'Din stil')|join(', ') }}" data-bild="{{ v.bild or '' }}" data-nr="{{ v.nr }}" data-url="{{ v.url }}" data-flaskor="{{ v.flaskor or '' }}" data-tid="{{ v.saljstart_tid or '10:00' }}" data-sortiment="{{ v.sortiment }}" data-mk="{{ v.munskankarna.betyg if v.munskankarna else '' }}" data-mkpv="{{ v.munskankarna.prisvarde if v.munskankarna and v.munskankarna.prisvarde else '' }}" data-mkfynd="{{ 1 if v.munskankarna and v.munskankarna.prisvarde in ('Fynd i sin prisklass', 'Mer än prisvärt') else 0 }}">
+  <article class="vin" id="v-{{ v.nr }}" data-typ="{{ typklass(v) }}" data-pris="{{ v.pris or 0 }}" data-kop="{{ 1 if v.kopforslag else 0 }}" data-provat="{{ 1 if v.betyg_kalla == 'finewines' else 0 }}" data-betyg="{{ v.betyg }}" data-prisvarde="{{ v.prisvarde }}" data-rank="{{ v.rank }}" data-datum="{{ v.lansering }}" data-datumtext="{{ svenskt_datum(v.lansering) }}" data-namn="{{ v.namn }}" data-land="{{ v.land }}" data-prisvisning="{{ v.pris|kr }}" data-poang="{{ v.betyg|poang }}" data-druvor="{{ v.druvor|join('|')|lower }}" data-plats="{{ (v.land ~ ' ' ~ v.region)|lower }}" data-prod="{{ (v.producent ~ ' ' ~ v.namn)|lower }}" data-fasta="{{ v.etiketter|reject('equalto', 'Din stil')|join(', ') }}" data-bild="{{ v.bild or '' }}" data-nr="{{ v.nr }}" data-url="{{ v.url }}" data-flaskor="{{ v.flaskor or '' }}" data-tid="{{ v.saljstart_tid or '10:00' }}" data-sortiment="{{ v.sortiment }}" data-mk="{{ v.munskankarna.betyg if v.munskankarna else '' }}" data-mkpv="{{ v.munskankarna.prisvarde if v.munskankarna and v.munskankarna.prisvarde else '' }}" data-mkfynd="{{ 1 if v.munskankarna and v.munskankarna.prisvarde in ('Fynd i sin prisklass', 'Mer än prisvärt') else 0 }}" data-sok="{{ sokord(v) }}" data-ml="{{ v.volym_ml or 750 }}">
+    <script type="application/json" class="vdata">{{ vindata(v)|tojson }}</script>
     {{ flaska(v, 100) }}
     {% set mk = v.munskankarna %}
     <div class="betyg {{ 'provat' if v.betyg_kalla == 'finewines' else 'gissat' }}{% if mk and v.betyg_kalla != 'finewines' %} bara-mk{% endif %}">
@@ -403,6 +544,7 @@ body.har-korg .wrap { padding-bottom: 110px; }
 {% else %}
 <p class="tomt">Systembolaget har inte publicerat några kommande släpp i perioden.</p>
 {% endfor %}
+<div id="vyyta" class="dold" aria-live="polite"></div>
 
 <footer>
   <span>Uppdaterad {{ uppdaterad }}. Källor: systembolaget.se och forumet <a href="https://www.finewines.se/forums/lanseringar-fran-systembolaget.51/" target="_blank" rel="noopener">Lanseringar från Systembolaget</a> på finewines.se.</span>
@@ -415,6 +557,12 @@ body.har-korg .wrap { padding-bottom: 110px; }
   <div><div class="l" id="korgbar-rubrik">Varukorg</div><div class="s" id="korgbar-summa"></div></div>
   <button type="button" id="korgbar-visa">Visa</button>
 </div></div>
+
+<div class="vin-bakgrund dold" id="vin-bakgrund"></div>
+<aside class="vinpanel dold" id="vinpanel" role="dialog" aria-modal="true" aria-labelledby="vp-namn">
+  <div class="vp-topp"><button type="button" class="stang" id="vp-stang">Stäng</button></div>
+  <div id="vp-innehall"></div>
+</aside>
 
 <div class="ark-bakgrund dold" id="ark-bakgrund"></div>
 <section class="ark dold" id="ark-korg" role="dialog" aria-modal="true" aria-labelledby="ark-korg-rubrik">
@@ -453,14 +601,14 @@ body.har-korg .wrap { padding-bottom: 110px; }
 </section>
 <script>
 (function () {
-  var st = { kop: false, provat: false, typer: new Set(), max: 0, datum: "", sort: "rank", korg: false, mk: false };
+  var st = { kop: false, provat: false, typer: new Set(), max: 0, datum: "", sort: "rank", korg: false, mk: false, sok: "", vy: "lista", tsort: { k: "", upp: false } };
   var korg = {}, kalSparad = {};
   var datumFinns = {}; document.querySelectorAll("#f-datum option").forEach(function (o) { datumFinns[o.value] = 1; });
   var KEY = "vinslapp-filter";
-  try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); st.kop = !!s.kop; st.provat = !!s.provat; st.typer = new Set(s.typer || []); st.max = +s.max || 0; st.sort = s.sort || "rank"; } catch (e) {}
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); st.kop = !!s.kop; st.provat = !!s.provat; st.typer = new Set(s.typer || []); st.max = +s.max || 0; st.sort = s.sort || "rank"; st.vy = ["lista", "tabell", "karta"].indexOf(s.vy) >= 0 ? s.vy : "lista"; } catch (e) {}
   var h = (location.hash || "").replace("#d-", "");
   if (datumFinns[h] && h) st.datum = h;
-  function spara() { try { localStorage.setItem(KEY, JSON.stringify({ kop: st.kop, provat: st.provat, typer: Array.from(st.typer), max: st.max, sort: st.sort })); } catch (e) {} }
+  function spara() { try { localStorage.setItem(KEY, JSON.stringify({ kop: st.kop, provat: st.provat, typer: Array.from(st.typer), max: st.max, sort: st.sort, vy: st.vy })); } catch (e) {} }
   var STANDARD = {{ pref|tojson }};
   var PKEY = "vinslapp-preferenser";
   var pref = Object.assign({}, STANDARD);
@@ -622,11 +770,14 @@ body.har-korg .wrap { padding-bottom: 110px; }
       sec.querySelectorAll("article.vin").forEach(function (a) {
         var ok = (!st.kop || a.dataset.kop === "1") && (!st.provat || a.dataset.provat === "1")
           && (!st.typer.size || st.typer.has(a.dataset.typ)) && (!st.max || +a.dataset.pris <= st.max)
-          && (!st.korg || !!korg[a.dataset.nr]) && (!st.mk || !!a.dataset.mk);
+          && (!st.korg || !!korg[a.dataset.nr]) && (!st.mk || !!a.dataset.mk)
+          && (!st.sok || st.sok.split(/\s+/).every(function (o) { return a.dataset.sok.indexOf(o) >= 0; }));
         a.classList.toggle("dold", !ok); if (ok) synliga++;
       });
       var t = sec.querySelector(".tomt"); if (t) t.classList.toggle("dold", synliga > 0);
     });
+    ritaTidslinje();
+    ritaVy();
   }
   document.getElementById("f-kop").onclick = function () { st.kop = !st.kop; spara(); rita(); };
   document.getElementById("f-provat").onclick = function () { st.provat = !st.provat; spara(); rita(); };
@@ -636,7 +787,12 @@ body.har-korg .wrap { padding-bottom: 110px; }
     try { history.replaceState(null, "", st.datum ? "#d-" + st.datum : location.pathname + location.search); } catch (x) {}
     window.scrollTo({ top: 0 });
   };
-  window.addEventListener("hashchange", function () { var h = location.hash.replace("#d-", ""); if (datumFinns[h]) { st.datum = h; rita(); if (window.vinslappKorg) window.vinslappKorg(); } });
+  window.addEventListener("hashchange", function () {
+    var v = location.hash.match(/^#v-(\d+)$/);
+    if (v) { oppnaVin(v[1], false); return; }
+    if (vinOppet) stangVin(false);
+    var h = location.hash.replace("#d-", ""); if (datumFinns[h]) { st.datum = h; rita(); if (window.vinslappKorg) window.vinslappKorg(); }
+  });
   document.getElementById("f-sort").onchange = function (e) { st.sort = e.target.value; spara(); rita(); };
   document.getElementById("f-max").oninput = function (e) { st.max = +e.target.value || 0; spara(); rita(); };
   document.addEventListener("click", function (ev) {
@@ -644,9 +800,7 @@ body.har-korg .wrap { padding-bottom: 110px; }
     if (!a) return;
     (function () {
       ev.preventDefault();
-      if (st.datum && st.datum !== a.dataset.hopp) { st.datum = ""; rita(); }
-      var mal = document.getElementById(a.getAttribute("href").slice(1));
-      if (mal) { mal.scrollIntoView({ block: "start" }); var d = mal.querySelector("details"); if (d) d.open = true; }
+      oppnaVin(a.getAttribute("href").replace("#v-", ""), true);
     })();
   });
   /* ================= Varukorg ================= */
@@ -941,11 +1095,243 @@ body.har-korg .wrap { padding-bottom: 110px; }
     delete kalSparad[aktuelltDatum]; sparaKorg(); ritaKorg();
   };
 
+  /* ================= Tidslinje, tabell, karta och detaljvy ================= */
+  var TYPNAMN = { rott: "Rött", vitt: "Vitt", rose: "Rosé", bubbel: "Mousserande", sott: "Sött & starkt", ovrigt: "Övrigt", okand: "Typ okänd än" };
+  var KLOCKOR = [["fyllighet", "Fyllighet"], ["stravhet", "Strävhet"], ["fruktsyra", "Fruktsyra"], ["sotma", "Sötma"], ["beska", "Beska"], ["rokighet", "Rökighet"]];
+  var vinOppet = "";
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function p1(v) { return String(+(+v).toFixed(1)).replace(".", ","); }
+  function lokalDag(d) { var x = d.split("-"); return new Date(+x[0], +x[1] - 1, +x[2]); }
+  function dagarTill(d) { var n = new Date(); return Math.round((lokalDag(d) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); }
+  function synligaViner() {
+    return Array.prototype.filter.call(document.querySelectorAll("article.vin"), function (a) {
+      return !a.classList.contains("dold") && !a.closest("section.slapp").classList.contains("dold");
+    });
+  }
+
+  // ---- tidslinje ----
+  function ritaTidslinje() {
+    var nasta = null;
+    document.querySelectorAll(".tlkort").forEach(function (k) {
+      var d = k.dataset.datum;
+      k.setAttribute("aria-pressed", String((st.datum || "") === d));
+      if (!d) return;
+      var n = dagarTill(d), kv = k.querySelector(".kvar");
+      kv.textContent = n < 0 ? "släppt" : n === 0 ? "i dag" : n === 1 ? "i morgon" : "om " + n + " dagar";
+      kv.classList.remove("nasta");
+      if (n >= 0 && !nasta) { nasta = kv; kv.classList.add("nasta"); }
+    });
+    var perDag = {}, alla = 0;
+    document.querySelectorAll("article.vin").forEach(function (a) { if (a.dataset.kop === "1") { perDag[a.dataset.datum] = (perDag[a.dataset.datum] || 0) + 1; alla++; } });
+    document.querySelectorAll(".tl-kop").forEach(function (b) { b.textContent = b.dataset.datum ? (perDag[b.dataset.datum] || 0) : alla; });
+  }
+  document.getElementById("tidslinje").addEventListener("click", function (e) {
+    var k = e.target.closest(".tlkort"); if (!k) return;
+    var sel = document.getElementById("f-datum"); sel.value = k.dataset.datum; sel.onchange({ target: sel });
+  });
+  function flyttaTl(r) { var t = document.getElementById("tidslinje"), k = t.querySelector(".tlkort"); t.scrollBy({ left: r * (k.offsetWidth + 12), behavior: "smooth" }); }
+  document.getElementById("tl-bak").onclick = function () { flyttaTl(-1); };
+  document.getElementById("tl-fram").onclick = function () { flyttaTl(1); };
+  document.getElementById("tidslinje").addEventListener("keydown", function (e) { if (e.key === "ArrowRight") flyttaTl(1); if (e.key === "ArrowLeft") flyttaTl(-1); });
+
+  // ---- sök och vyval ----
+  document.getElementById("f-sok").addEventListener("input", function (e) { st.sok = e.target.value.trim().toLowerCase(); rita(); });
+  document.querySelectorAll(".vyval button").forEach(function (b) {
+    b.onclick = function () { st.vy = b.dataset.vy; spara(); rita(); };
+  });
+
+  // ---- tabell ----
+  var KOLUMNER = [
+    ["namn", "Vin", function (d) { return d.namn.toLowerCase(); }, false],
+    ["pris", "Pris", function (d) { return +d.pris || 0; }, true],
+    ["forum", "Forum", function (d) { return d.provat === "1" ? +d.betyg : -1; }, true],
+    ["mk", "MK /20", function (d) { return d.mk ? +d.mk : -1; }, true],
+    ["pv", "Prisvärde", function (d) { return d.provat === "1" ? +d.prisvarde : -99; }, true],
+    ["flaskor", "Upplaga", function (d) { return d.flaskor ? +d.flaskor : 1e9; }, true]
+  ];
+  function tabellHtml(arts) {
+    var kol = KOLUMNER.filter(function (k) { return k[0] === st.tsort.k; })[0];
+    var rader = arts.slice().sort(function (a, b) {
+      if (!kol) return b.dataset.rank - a.dataset.rank;
+      var x = kol[2](a.dataset), y = kol[2](b.dataset);
+      return (x < y ? -1 : x > y ? 1 : 0) * (st.tsort.upp ? 1 : -1);
+    });
+    var pil = function (k) { return st.tsort.k === k ? (st.tsort.upp ? " ↑" : " ↓") : ""; };
+    var sortrad = '<div class="sortrad" role="group" aria-label="Sortera tabellen"><span>Sortera:</span>' + KOLUMNER.map(function (k) {
+      return '<button type="button" class="chip" data-tsort="' + k[0] + '" aria-pressed="' + (st.tsort.k === k[0]) + '">' + k[1] + pil(k[0]) + "</button>";
+    }).join("") + "</div>";
+    var huvud = KOLUMNER.map(function (k) {
+      return '<th class="' + (k[3] ? "num" : "") + '"' + (st.tsort.k === k[0] ? ' aria-sort="' + (st.tsort.upp ? "ascending" : "descending") + '"' : "") +
+        '><button type="button" data-tsort="' + k[0] + '">' + k[1] + pil(k[0]) + "</button></th>";
+    }).join("");
+    var kropp = rader.map(function (a) {
+      var d = a.dataset, forum = d.provat === "1";
+      return '<tr data-vin="' + esc(d.nr) + '" tabindex="0"><td data-l="Vin"><div class="tnamn">' + (d.kop === "1" ? '<span class="kopmark" title="Köpförslag"></span>' : "") + esc(d.namn) +
+        '</div><div class="tunder">' + esc(d.datumtext) + (d.land ? " · " + esc(d.land) : "") + "</div></td>" +
+        '<td class="num" data-l="Pris">' + esc(d.prisvisning) + "</td>" +
+        '<td class="num" data-l="Forum">' + (forum ? p1(d.betyg) : "") + "</td>" +
+        '<td class="num" data-l="MK /20">' + (d.mk ? p1(d.mk) : "") + "</td>" +
+        '<td class="num" data-l="Prisvärde">' + (forum ? (+d.prisvarde >= 0 ? "+" : "") + p1(d.prisvarde) : "") + "</td>" +
+        '<td class="num" data-l="Upplaga">' + (d.flaskor ? esc(d.flaskor) : "") + "</td></tr>";
+    }).join("");
+    return sortrad + '<div class="tabell-wrap"><table class="vtabell"><thead><tr>' + huvud + "</tr></thead><tbody>" + kropp + "</tbody></table></div>";
+  }
+
+  // ---- prisvärdhetskarta ----
+  var kartObs = null;
+  function forvantat(pris, ml) { return 85 + 2 * Math.log2(Math.max(pris * 750 / (ml || 750), 60) / 150); }
+  function kartaHtml(arts) {
+    var med = arts.filter(function (a) { return a.dataset.provat === "1" && +a.dataset.pris > 0; });
+    var typer = {}; med.forEach(function (a) { typer[a.dataset.typ] = 1; });
+    return '<div class="karta"><h2>Pris mot betyg</h2><p>Varje punkt är ett vin som forumet har provat. Den streckade linjen visar vilket betyg man brukar få för priset, och viner i det gröna fältet ligger klart över det. Ringade punkter är köpförslag. Peka på en punkt för att se vinet, tryck för att öppna det.</p>' +
+      '<svg id="kartsvg" role="img" aria-label="Diagram med pris på den vågräta axeln och forumbetyg på den lodräta"></svg><div class="forklaring">' +
+      Object.keys(TYPNAMN).filter(function (t) { return typer[t]; }).map(function (t) { return '<span><i class="prick" style="background: var(--' + t + ')"></i>' + TYPNAMN[t] + "</span>"; }).join("") +
+      '<span><i class="ringf"></i>Köpförslag</span><span>' + med.length + " av " + arts.length + " viner har forumbetyg</span></div></div>";
+  }
+  function ritaKarta() {
+    var svg = document.getElementById("kartsvg"); if (!svg) return;
+    var med = synligaViner().filter(function (a) { return a.dataset.provat === "1" && +a.dataset.pris > 0; });
+    var W = svg.clientWidth, H = svg.clientHeight, m = { l: 44, r: 16, t: 14, b: 40 };
+    if (!W || !med.length) { svg.innerHTML = ""; return; }
+    var priser = med.map(function (a) { return +a.dataset.pris; }), betyg = med.map(function (a) { return +a.dataset.betyg; });
+    var x0 = Math.log(Math.min.apply(null, priser) * 0.85), x1 = Math.log(Math.max.apply(null, priser) * 1.15);
+    var y0 = Math.floor(Math.min.apply(null, betyg) - 1), y1 = Math.ceil(Math.max.apply(null, betyg) + 1);
+    var X = function (p) { return m.l + (Math.log(p) - x0) / (x1 - x0) * (W - m.l - m.r); };
+    var Y = function (b) { return m.t + (y1 - b) / (y1 - y0) * (H - m.t - m.b); };
+    var s = "", zon = "", linje = "", i, p, f;
+    for (i = 0; i <= 40; i++) {
+      p = Math.exp(x0 + (x1 - x0) * i / 40); f = forvantat(p, 750);
+      zon += (i ? "L" : "M") + X(p).toFixed(1) + "," + Math.max(m.t, Math.min(H - m.b, Y(f + 3))).toFixed(1);
+      linje += (i ? "L" : "M") + X(p).toFixed(1) + "," + Y(f).toFixed(1);
+    }
+    s += '<path class="zon" d="' + zon + "L" + (W - m.r) + "," + m.t + "L" + m.l + "," + m.t + 'Z"/>';
+    for (var b = y0; b <= y1; b += (y1 - y0 > 10 ? 2 : 1)) s += '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(b) + '" y2="' + Y(b) + '"/><text class="axt" x="' + (m.l - 8) + '" y="' + (Y(b) + 4) + '" text-anchor="end">' + b + "</text>";
+    [100, 150, 200, 300, 500, 800, 1200, 2000, 3000, 5000].forEach(function (pt) {
+      if (Math.log(pt) > x0 && Math.log(pt) < x1) s += '<line class="ax" x1="' + X(pt) + '" x2="' + X(pt) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/><text class="axt" x="' + X(pt) + '" y="' + (H - m.b + 18) + '" text-anchor="middle">' + pt + " kr</text>";
+    });
+    s += '<path class="linje" d="' + linje + '"/><text class="axt" x="' + (W - m.r) + '" y="' + (H - 6) + '" text-anchor="end">Pris (logaritmisk skala)</text>';
+    var r = W < 500 ? 6 : 7;
+    med.sort(function (a, b) { return (a.dataset.kop === "1") - (b.dataset.kop === "1"); }).forEach(function (a) {
+      var d = a.dataset, cx = X(+d.pris), cy = Y(+d.betyg + ((+d.nr * 7919) % 11 - 5) / 5 * 0.28);
+      s += '<g class="pkt" data-vin="' + esc(d.nr) + '" tabindex="0" role="button" aria-label="' + esc(d.namn) + ", " + esc(d.prisvisning) + ", " + p1(d.betyg) + ' poäng"><title>' +
+        esc(d.namn) + " · " + esc(d.prisvisning) + " · " + p1(d.betyg) + " p</title>" +
+        (d.kop === "1" ? '<circle class="ring" cx="' + cx + '" cy="' + cy + '" r="' + (r + 5) + '"/>' : "") +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="var(--' + esc(d.typ) + ')"/></g>';
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = s;
+  }
+
+  function ritaVy() {
+    var yta = document.getElementById("vyyta");
+    document.body.classList.toggle("vy-tabell", st.vy === "tabell");
+    document.body.classList.toggle("vy-karta", st.vy === "karta");
+    document.querySelectorAll(".vyval button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vy === st.vy)); });
+    if (kartObs) { kartObs.disconnect(); kartObs = null; }
+    if (st.vy === "lista") { yta.classList.add("dold"); yta.innerHTML = ""; return; }
+    var arts = synligaViner();
+    yta.classList.remove("dold");
+    if (!arts.length) { yta.innerHTML = '<p class="vy-tom">Inga viner matchar filtret.</p>'; return; }
+    yta.innerHTML = st.vy === "tabell" ? tabellHtml(arts) : kartaHtml(arts);
+    if (st.vy === "karta" && window.ResizeObserver) { kartObs = new ResizeObserver(ritaKarta); kartObs.observe(document.getElementById("kartsvg")); }
+    else if (st.vy === "karta") ritaKarta();
+  }
+  document.getElementById("vyyta").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tsort]");
+    if (t) { var k = t.dataset.tsort; st.tsort = { k: k, upp: st.tsort.k === k ? !st.tsort.upp : k === "namn" }; ritaVy(); return; }
+    var v = e.target.closest("[data-vin]"); if (v) oppnaVin(v.dataset.vin, true);
+  });
+  document.getElementById("vyyta").addEventListener("keydown", function (e) {
+    var v = e.target.closest && e.target.closest("[data-vin]");
+    if (v && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); oppnaVin(v.dataset.vin, true); }
+  });
+
+  // ---- vinets detaljvy ----
+  function oppnaVin(nr, nyAdress) {
+    var a = artiklar[nr]; if (!a) return;
+    var d = a.dataset, x = {};
+    try { x = JSON.parse(a.querySelector(".vdata").textContent); } catch (e) {}
+    vinOppet = nr;
+    var inn = document.getElementById("vp-innehall"); inn.textContent = "";
+    // hjälte: stor flaska, namn, betyg, pris, etiketter, varukorg
+    var hj = document.createElement("div"); hj.className = "vp-hjalte";
+    var fl = flaskElement(d.bild ? d.bild.replace(/_\d+\.\w+$/, "") : "", d.typ); fl.classList.add("vp-flaska");
+    var img = fl.querySelector("img"); if (img) img.src = d.bild + "_200.webp";
+    var txt = document.createElement("div");
+    var h2 = document.createElement("h2"); h2.id = "vp-namn"; h2.textContent = d.namn; txt.appendChild(h2);
+    if (x.prod) { var pr = document.createElement("div"); pr.className = "vp-prod"; pr.textContent = x.prod; txt.appendChild(pr); }
+    var po = document.createElement("div"); po.className = "vp-poang";
+    po.appendChild(a.querySelector(".betyg").cloneNode(true));
+    var pris = document.createElement("span"); pris.className = "vp-pris"; pris.textContent = d.prisvisning; po.appendChild(pris);
+    txt.appendChild(po);
+    var tg = a.querySelector(".taggar"); if (tg) txt.appendChild(tg.cloneNode(true));
+    var kb = document.createElement("button"); kb.type = "button"; kb.id = "vp-korg";
+    function korgKnapp() { var i = !!korg[nr]; kb.className = "vp-korg" + (i ? " i" : ""); kb.textContent = i ? "✓ I varukorgen · " + korg[nr].antal + (korg[nr].antal === 1 ? " flaska" : " flaskor") : "Lägg i varukorg"; }
+    kb.onclick = function () { sattAntal(nr, korg[nr] ? 0 : 1); korgKnapp(); };
+    korgKnapp(); txt.appendChild(kb);
+    hj.appendChild(fl); hj.appendChild(txt); inn.appendChild(hj);
+    // om vinet
+    var fakta = [["Land", [x.land, x.region].filter(Boolean).join(", ")], ["Druvor", (x.druvor || []).join(", ")], ["Årgång", x.argang], ["Typ", x.typ],
+      ["Upplaga", x.flaskor ? x.flaskor + " flaskor" : ""], ["Volym", x.ml && x.ml !== 750 ? x.ml + " ml" : ""], ["Alkohol", x.alkohol ? String(x.alkohol).replace(".", ",") + " %" : ""],
+      ["Fat", x.fat], ["Säljstart", datumText(d.datum) + " kl " + (d.tid || "10:00")], ["Artikelnummer", d.nr]].filter(function (f) { return f[1]; });
+    var s1 = document.createElement("div"); s1.className = "vp-sek";
+    s1.innerHTML = "<h3>Om vinet</h3><dl class=\"vp-fakta\">" + fakta.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>";
+    inn.appendChild(s1);
+    // smakklockor
+    var kl = x.klockor || {}, visa = KLOCKOR.filter(function (k) { return kl[k[0]] > 0 || ((k[0] === "fyllighet" || k[0] === "fruktsyra") && kl[k[0]] != null); });
+    var s2 = document.createElement("div"); s2.className = "vp-sek"; s2.style.setProperty("--typ", "var(--" + d.typ + ")");
+    s2.innerHTML = "<h3>Smakklockor</h3>" + (visa.length ? visa.map(function (k) {
+      var v = +kl[k[0]], st12 = ""; for (var i = 0; i < 12; i++) st12 += '<i class="' + (i < v ? "pa" : "") + '"></i>';
+      return '<div class="klocka"><span>' + k[1] + '</span><span class="stapel" aria-hidden="true">' + st12 + "</span><b>" + v + "</b></div>";
+    }).join("") + '<p class="vp-not">Systembolagets skala 0–12.</p>' : '<p class="vp-not">Systembolaget har inte publicerat smakklockor för vinet än.</p>');
+    inn.appendChild(s2);
+    if ((x.passar || []).length) {
+      var s3 = document.createElement("div"); s3.className = "vp-sek";
+      s3.innerHTML = '<h3>Passar till</h3><div class="vp-passar">' + x.passar.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>";
+      inn.appendChild(s3);
+    }
+    // recensioner och länkar: samma som i listan
+    var s4 = document.createElement("div"); s4.className = "vp-sek";
+    var h3 = document.createElement("h3"); h3.textContent = "Recensioner"; s4.appendChild(h3);
+    var det = a.querySelector(".detalj"); if (det) s4.appendChild(det.cloneNode(true));
+    var lk = a.querySelector(".lankar"); if (lk) s4.appendChild(lk.cloneNode(true));
+    inn.appendChild(s4);
+    document.getElementById("vinpanel").classList.remove("dold");
+    document.getElementById("vin-bakgrund").classList.remove("dold");
+    document.getElementById("vinpanel").scrollTop = 0;
+    document.documentElement.style.overflow = "hidden";
+    document.getElementById("vp-stang").focus();
+    if (nyAdress) try { history.pushState(null, "", "#v-" + nr); } catch (e) {}
+  }
+  function stangVin(nyAdress) {
+    if (!vinOppet) return;
+    var nr = vinOppet; vinOppet = "";
+    document.getElementById("vinpanel").classList.add("dold");
+    document.getElementById("vin-bakgrund").classList.add("dold");
+    document.documentElement.style.overflow = "";
+    if (nyAdress !== false) try { history.replaceState(null, "", st.datum ? "#d-" + st.datum : location.pathname + location.search); } catch (e) {}
+    var el = artiklar[nr]; if (el && !el.classList.contains("dold") && st.vy === "lista") el.focus({ preventScroll: true });
+  }
+  document.getElementById("vp-stang").onclick = function () { stangVin(); };
+  document.getElementById("vin-bakgrund").onclick = function () { stangVin(); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && vinOppet) stangVin(); });
+  // tryck på vinet (inte på knappar, länkar eller recensionerna) öppnar detaljvyn
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("article.vin");
+    if (!a || e.target.closest("a, button, input, summary, details, .antal, .valj")) return;
+    oppnaVin(a.dataset.nr, true);
+  });
+  document.querySelectorAll("article.vin").forEach(function (a) {
+    a.tabIndex = 0;
+    a.addEventListener("keydown", function (e) { if ((e.key === "Enter") && e.target === a) { e.preventDefault(); oppnaVin(a.dataset.nr, true); } });
+  });
+
   window.vinslappKorg = ritaKorg;
   fyllPanel();
   berakna();
   rita();
   ritaKorg();
+  (function () { var v = location.hash.match(/^#v-(\d+)$/); if (v) oppnaVin(v[1], false); })();
 })();
 </script>
 {% if not fragment %}

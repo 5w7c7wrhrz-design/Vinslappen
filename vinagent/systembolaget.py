@@ -65,6 +65,12 @@ def normalisera(p: dict) -> dict:
         "bild": bild,
         "url": produkt_url(p),
         "kalla": "systembolaget",
+        # Systembolagets smakklockor (0-12) och fatlagring, till vinets detaljvy
+        "smakklockor": {k: p.get(f) for k, f in (
+            ("fyllighet", "tasteClockBody"), ("stravhet", "tasteClockRoughness"),
+            ("fruktsyra", "tasteClockFruitacid"), ("sotma", "tasteClockSweetness"),
+            ("beska", "tasteClockBitter"), ("rokighet", "tasteClockSmokiness")) if p.get(f) is not None},
+        "fatlagring": p.get("hasCasqueTaste") or "",
     }
 
 

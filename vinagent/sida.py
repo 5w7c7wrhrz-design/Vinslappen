@@ -33,6 +33,8 @@ def poang(v) -> str:
 
 def typklass(vin: dict) -> str:
     t = (vin.get("typ") or "").lower()
+    if not t:
+        return "okand"  # vinet finns bara i forumet än, typen är okänd
     for nyckel, klass in [("rött", "rott"), ("vitt", "vitt"), ("rosé", "rose"),
                           ("mousserande", "bubbel"), ("sött", "sott"), ("starkvin", "sott")]:
         if nyckel in t:
@@ -40,8 +42,29 @@ def typklass(vin: dict) -> str:
     return "ovrigt"
 
 
+def sokord(vin: dict) -> str:
+    """Det sökfältet söker i: namn, producent, druvor, land, område, typ och nummer."""
+    delar = [vin.get("namn"), vin.get("producent"), " ".join(vin.get("druvor") or []), vin.get("land"),
+             vin.get("region"), vin.get("typ"), vin.get("stil"), vin.get("nr"), vin.get("argang")]
+    return " ".join(str(d) for d in delar if d).lower()
+
+
+def vindata(vin: dict) -> dict:
+    """Det vinets detaljvy behöver utöver det som redan står i listan."""
+    mk = vin.get("munskankarna") or {}
+    return {
+        "prod": vin.get("producent") or "", "land": vin.get("land") or "", "region": vin.get("region") or "",
+        "druvor": vin.get("druvor") or [], "argang": vin.get("argang") or "",
+        "typ": ", ".join(x for x in (vin.get("typ"), vin.get("stil")) if x),
+        "flaskor": vin.get("flaskor"), "ml": vin.get("volym_ml"), "fat": vin.get("fatlagring") or "",
+        "alkohol": vin.get("alkohol"), "klockor": vin.get("smakklockor") or {},
+        "passar": vin.get("passar_till") or [], "trad": (vin.get("trad") or {}).get("url"),
+        "mkurl": mk.get("url"),
+    }
+
+
 env.filters.update(kr=kr, poang=poang, quote=quote_plus)
-env.globals.update(typklass=typklass)
+env.globals.update(typklass=typklass, sokord=sokord, vindata=vindata)
 
 
 def bygg_sida(viner: list[dict], idag: date, nu: datetime, pref: dict, fragment: bool = False) -> str:
@@ -59,6 +82,7 @@ def bygg_sida(viner: list[dict], idag: date, nu: datetime, pref: dict, fragment:
             "provade": sum(v["betyg_kalla"] == "finewines" for v in lista),
             "kop": sum(v["kopforslag"] for v in lista),
             "mk": sum(1 for v in lista if v.get("munskankarna")),
+            "tid": next((v.get("saljstart_tid") for v in lista if v.get("saljstart_tid")), "10:00"),
         })
     kop = sorted([v for v in viner if v["kopforslag"] and v["lansering"] >= idag.isoformat()],
                  key=lambda v: (v["lansering"], -v["rank"]))
