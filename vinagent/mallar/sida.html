@@ -262,7 +262,7 @@ body.vy-tabell section.slapp, body.vy-karta section.slapp { display: none !impor
 .vp-topp { display: flex; justify-content: flex-end; }
 .vp-hjalte { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--linje); }
 .vp-hjalte .vp-flaska { height: 340px; width: 110px; padding: 0; }
-.vp-hjalte .vp-flaska img { filter: drop-shadow(0 12px 14px var(--skugga)); }
+.vp-hjalte .vp-flaska img { display: block; -webkit-transform: translateZ(0); transform: translateZ(0); }
 .vp-hjalte h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.1; }
 .vp-prod { color: var(--dov); margin-top: 4px; }
 .vp-poang { display: flex; gap: 14px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
@@ -1256,7 +1256,7 @@ body.vy-tabell section.slapp, body.vy-karta section.slapp { display: none !impor
     // hjälte: stor flaska, namn, betyg, pris, etiketter, varukorg
     var hj = document.createElement("div"); hj.className = "vp-hjalte";
     var fl = flaskElement(d.bild ? d.bild.replace(/_\d+\.\w+$/, "") : "", d.typ); fl.classList.add("vp-flaska");
-    var img = fl.querySelector("img"); if (img) img.src = d.bild + "_200.webp";
+    var img = fl.querySelector("img"); if (img) { img.loading = "eager"; img.decoding = "sync"; img.src = d.bild + "_200.webp"; }
     var txt = document.createElement("div");
     var h2 = document.createElement("h2"); h2.id = "vp-namn"; h2.textContent = d.namn; txt.appendChild(h2);
     if (x.prod) { var pr = document.createElement("div"); pr.className = "vp-prod"; pr.textContent = x.prod; txt.appendChild(pr); }
